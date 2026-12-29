@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: the-city-of-us
+    env: node
+    plan: free
+    # No dependencies and no build step: the client is pre-bundled into index.html
+    buildCommand: echo "no build step required"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
