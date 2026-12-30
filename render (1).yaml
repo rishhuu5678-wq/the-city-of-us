@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: the-city-of-us
+    runtime: node
+    plan: free
+    # Dependencies are optional (none required) — this succeeds even so.
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
